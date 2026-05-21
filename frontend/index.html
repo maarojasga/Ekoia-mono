@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EkoIA — Green Digital Skills</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">◇</span>
+      <div>
+        <strong>EkoIA</strong>
+        <span class="tag">El Duolingo de las Green Digital Skills</span>
+      </div>
+    </div>
+    <nav class="tabs" id="nav" hidden>
+      <button type="button" data-tab="scanner">Huella</button>
+      <button type="button" data-tab="missions">Misiones</button>
+      <button type="button" data-tab="alerts">Alertas</button>
+      <button type="button" data-tab="wrapped">EkoWrapped</button>
+      <button type="button" data-tab="cert">Certificado</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-onboard" class="panel hero">
+      <p class="eyebrow">MVP piloto · Bogotá, 2026</p>
+      <h1>Haz visible tu <em>peso digital</em></h1>
+      <p class="lede">
+        En minutos ves el impacto invisible (correos, nube, streaming, IA), entrenas con misiones tipo Duolingo
+        y puedes obtener un Open Badge GDS verificable.
+      </p>
+      <form id="form-onboard" class="form-card">
+        <label>¿Cómo te llamamos?
+          <input name="display_name" required placeholder="Ej. Mariana" maxlength="80" />
+        </label>
+        <label>Perfil
+          <select name="profile_type">
+            <option value="person">Persona</option>
+            <option value="company">Empresa / equipo</option>
+          </select>
+        </label>
+        <label>Ciudad (opcional)
+          <input name="city" placeholder="Bogotá" maxlength="80" />
+        </label>
+        <label>Dispositivo principal
+          <select name="main_device">
+            <option value="smartphone">Smartphone</option>
+            <option value="laptop">Laptop</option>
+            <option value="mix">Mixto</option>
+          </select>
+        </label>
+        <label>Interés en sostenibilidad (1–5)
+          <input name="sustainability_interest" type="number" min="1" max="5" value="4" />
+        </label>
+        <label>Horas de pantalla al día (aprox.)
+          <select name="daily_screen_hours">
+            <option value="&lt;4">&lt; 4 h</option>
+            <option value="4-8" selected>4–8 h</option>
+            <option value="8+">8+ h</option>
+          </select>
+        </label>
+        <button type="submit" class="btn primary">Entrar — 5 preguntas, sin fricción</button>
+      </form>
+    </section>
+
+    <section id="view-app" hidden>
+      <div class="stats-bar" id="stats-bar"></div>
+
+      <div class="tab-panels">
+        <div class="panel tab" data-panel="scanner">
+          <h2>Tu peso digital</h2>
+          <p class="muted">Metáforas educativas (no auditoría). Ajusta números y genera tu “Aha!” moment.</p>
+          <form id="form-scanner" class="form-grid">
+            <label>Correos sin leer (aprox.)
+              <input name="unread_emails" type="number" min="0" value="4200" />
+            </label>
+            <label>Almacenamiento en la nube (GB)
+              <input name="cloud_storage_gb" type="number" min="0" step="0.1" value="35" />
+            </label>
+            <label>Archivos viejos / duplicados (GB est.)
+              <input name="old_files_gb_estimate" type="number" min="0" step="0.1" value="8" />
+            </label>
+            <label>Horas de streaming / semana
+              <input name="streaming_hours_week" type="number" min="0" step="0.5" value="12" />
+            </label>
+            <label>Calidad de video
+              <select name="streaming_quality">
+                <option value="baja">Baja</option>
+                <option value="media" selected>Media</option>
+                <option value="alta">Alta</option>
+                <option value="4k">4K</option>
+              </select>
+            </label>
+            <label>Prompts a IA / semana
+              <input name="ai_prompts_week" type="number" min="0" value="40" />
+            </label>
+            <button type="submit" class="btn primary">Escanear huella</button>
+          </form>
+          <div id="scanner-result" class="result-card" hidden></div>
+        </div>
+
+        <div class="panel tab" data-panel="missions" hidden>
+          <h2>Misiones progresivas</h2>
+          <p class="muted">3 niveles de dificultad = más EkoPuntos. Completa al menos 3 misiones y 2 habilidades distintas para el GDS Certificate.</p>
+          <div id="missions-list" class="missions"></div>
+        </div>
+
+        <div class="panel tab" data-panel="alerts" hidden>
+          <h2>Alertas inteligentes</h2>
+          <p class="muted">Basadas en tu último escaneo y tu racha.</p>
+          <div id="alerts-list" class="alerts"></div>
+        </div>
+
+        <div class="panel tab" data-panel="wrapped" hidden>
+          <h2>EkoWrapped</h2>
+          <p class="muted">Tarjeta mensual para compartir (estimaciones narrativas).</p>
+          <div id="wrapped-card" class="wrapped-card"></div>
+          <button type="button" class="btn ghost" id="copy-share">Copiar texto para LinkedIn</button>
+        </div>
+
+        <div class="panel tab" data-panel="cert" hidden>
+          <h2>GDS Certificate (Open Badge 2.0)</h2>
+          <p class="muted">JSON-LD verificable cuando cumples criterios del MVP.</p>
+          <div id="cert-box" class="cert-box"></div>
+          <button type="button" class="btn ghost" id="download-badge" hidden>Descargar assertion.json</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>EkoIA · AI for Good · First mover LATAM</span>
+    <button type="button" class="linkish" id="btn-logout" hidden>Nueva sesión</button>
+  </footer>
+
+  <script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>
